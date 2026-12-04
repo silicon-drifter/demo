@@ -30,3 +30,28 @@ html {
   html { scroll-behavior: auto; }
   .drawer-in, .modal-in { animation: none; }
 }
+
+/* Carton tape stripe aur hard-shadow buttons */
+.tape {
+  height: 12px;
+  background: repeating-linear-gradient(-45deg, #f59e0b 0 14px, #0f172a 14px 28px);
+}
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+.hard,
+.hard-w {
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+.hard { box-shadow: 4px 4px 0 #0f172a; }
+.hard:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 #0f172a; }
+.hard:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 #0f172a; }
+.hard-w { box-shadow: 4px 4px 0 rgba(255, 255, 255, 0.35); }
+.hard-w:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 rgba(255, 255, 255, 0.5); }
+.hard-w:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 rgba(255, 255, 255, 0.35); }
+@media (prefers-reduced-motion: reduce) {
+  .hard, .hard-w { transition: none; }
+}

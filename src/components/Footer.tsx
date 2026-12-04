@@ -28,13 +28,13 @@ export default function Footer() {
           </ul>
           <p className="mt-6 max-w-md rounded-md border border-slate-800 p-4 text-sm leading-relaxed text-slate-400">
             We sell to shops, distributors and retailers only. All sales are billed with GST (GSTIN: {company.gstin}).
-            Rates are ex-factory and do not include GST or freight unless written on the invoice.
+            Rates do not include GST or freight unless written on the invoice.
           </p>
         </div>
         <CallbackForm />
       </div>
       <div className="border-t border-slate-800 py-5 text-center text-xs text-slate-500">
-        © 2026 {company.name}. {company.city}.
+        © Vastramilap.
       </div>
     </footer>
   );

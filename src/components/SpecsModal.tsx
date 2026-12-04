@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect } from "react";
+import Link from "next/link";
 import { Check, MessageCircle, Plus, X } from "lucide-react";
 import { categoryLabel, type Product } from "@/data/catalog";
 import { enquiryLink } from "@/lib/whatsapp";
-import ProductIllustration from "./ProductIllustration";
+import ProductVisual from "./ProductVisual";
 
 type Props = {
   product: Product;
@@ -37,7 +38,7 @@ export default function SpecsModal({ product: p, inList, onToggle, onClose }: Pr
     ["Colours", p.colorNames.join(", ")],
     ["MOQ", p.moq],
     ["Packing", p.packing],
-    ["Dispatch", p.stock === "In Stock" ? "Ready stock, ships in 24 to 48 hours" : "Ships within 48 hours of confirmed order"],
+    ["Dispatch", "Ready stock, quick dispatch across India"],
   ];
 
   return (
@@ -49,20 +50,23 @@ export default function SpecsModal({ product: p, inList, onToggle, onClose }: Pr
         onClick={(e) => e.stopPropagation()}
         className="modal-in max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-t-xl bg-white sm:rounded-xl"
       >
-        <div className="relative px-6 pb-4 pt-10" style={{ backgroundColor: `${p.tint}1a` }}>
+        <div className="relative" style={{ backgroundColor: `${p.tint}1a` }}>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="absolute right-3 top-3 rounded-md bg-white p-1.5 text-slate-700 hover:bg-slate-100"
+            className="absolute right-3 top-3 z-10 rounded-md bg-white p-1.5 text-slate-700 hover:bg-slate-100"
           >
             <X className="h-5 w-5" />
           </button>
-          <ProductIllustration kind={p.kind} color={p.tint} className="mx-auto h-28 w-full max-w-[220px]" />
+          <ProductVisual product={p} variant="modal" />
         </div>
 
         <div className="p-6">
           <h3 className="text-xl font-extrabold text-slate-900">{p.name}</h3>
+          <Link href={`/product/${p.code}`} className="mt-1 inline-block text-sm font-bold text-emerald-700 underline">
+            Open full product page
+          </Link>
           <dl className="mt-4 divide-y divide-slate-100 border-y border-slate-100 text-sm">
             {rows.map(([k, v]) => (
               <div key={k} className="grid grid-cols-[110px_1fr] gap-3 py-2">

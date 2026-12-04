@@ -4,7 +4,7 @@ import { useState } from "react";
 import { MessageCircle } from "lucide-react";
 import { callbackLink } from "@/lib/whatsapp";
 
-const needs = ["Ready stock articles", "OEM / Private label", "Rate list only", "Something else"];
+const needs = ["Ready stock articles", "Winter accessories", "Kids clothing sets", "Rate list only", "Something else"];
 
 export default function CallbackForm() {
   const [name, setName] = useState("");
