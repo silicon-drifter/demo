@@ -27,7 +27,8 @@ export default function Catalog() {
   return (
     <section id="catalog" className="scroll-mt-16 bg-slate-50 py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <h2 className="text-3xl font-black text-slate-900 sm:text-4xl">Wholesale Catalog</h2>
+        <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-emerald-700">The range</p>
+        <h2 className="font-display mt-2 text-4xl font-semibold text-slate-900 sm:text-5xl">Wholesale Catalog</h2>
         <p className="mt-2 max-w-2xl text-slate-600">
           Winter accessories, kids’ clothing sets, socks, gloves, innerwear, belts and tote bags. Every pack is assorted
           colours, 6 to 12 pieces. Add articles to your inquiry list and send them in one WhatsApp message. Rates are
@@ -43,7 +44,7 @@ export default function Catalog() {
                 role="tab"
                 aria-selected={category === c.id}
                 onClick={() => setCategory(c.id)}
-                className={`shrink-0 rounded-md border-2 border-slate-900 px-4 py-2 text-sm font-bold ${
+                className={`shrink-0 rounded-full border-2 border-slate-900 px-4 py-2 text-sm font-bold ${
                   category === c.id ? "bg-slate-900 text-white" : "bg-white text-slate-900 hover:bg-amber-200"
                 }`}
               >
@@ -67,8 +68,8 @@ export default function Catalog() {
 
         {visible.length > 0 ? (
           <div className="mt-8 grid grid-cols-1 gap-6 min-[480px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {visible.map((p) => (
-              <ProductCard key={p.code} product={p} onSpecs={() => setSpecsFor(p)} />
+            {visible.map((p, i) => (
+              <ProductCard key={p.code} index={i % 8} product={p} onSpecs={() => setSpecsFor(p)} />
             ))}
           </div>
         ) : (

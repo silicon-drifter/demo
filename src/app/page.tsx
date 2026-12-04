@@ -1,3 +1,4 @@
+import CtaBand from "@/components/CtaBand";
 import Catalog from "@/components/Catalog";
 import Features from "@/components/Features";
 import Hero from "@/components/Hero";
@@ -10,6 +11,7 @@ export default function Home() {
       <Catalog />
       <Features />
       <Process />
+      <CtaBand />
     </main>
   );
 }

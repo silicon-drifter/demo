@@ -1,4 +1,5 @@
 import { Factory, Palette, ShieldCheck, Truck } from "lucide-react";
+import Reveal from "./Reveal";
 
 const features = [
   { icon: Palette, title: "Assorted colour packs", text: "Every pack has 6 to 12 pieces in mixed colours, so you stock the full colour range without heavy dead inventory." },
@@ -9,23 +10,31 @@ const features = [
 
 export default function Features() {
   return (
-    <section id="capacity" className="scroll-mt-16 bg-white py-16">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <h2 className="text-3xl font-black text-slate-900 sm:text-4xl">Why retailers order from Vastramilap</h2>
-        <p className="mt-2 max-w-2xl text-slate-600">
-          Mixed colour packs and ready stock mean you can start small and reorder what sells.
-        </p>
-        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {features.map((f) => (
-            <div key={f.title} className="rounded-md border-2 border-slate-900 bg-slate-50 p-5 shadow-[5px_5px_0_#0f172a]">
-              <span className="flex h-11 w-11 items-center justify-center rounded-md bg-slate-900 text-amber-300">
-                <f.icon className="h-5 w-5" aria-hidden />
-              </span>
-              <h3 className="mt-4 font-extrabold leading-snug text-slate-900">{f.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">{f.text}</p>
-            </div>
+    <section id="capacity" className="scroll-mt-16 border-y-2 border-slate-900 bg-slate-100 py-20">
+      <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[0.85fr_1.15fr]">
+        <Reveal className="lg:sticky lg:top-28 lg:self-start">
+          <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-emerald-700">Why Vastramilap</p>
+          <h2 className="font-display mt-3 text-4xl font-semibold leading-[1.08] sm:text-5xl">
+            Why retailers order from <em className="text-emerald-700">Vastramilap</em>
+          </h2>
+          <p className="mt-4 max-w-md text-slate-600">Mixed colour packs and ready stock mean you can start small and reorder what sells.</p>
+        </Reveal>
+        <ul className="divide-y-2 divide-slate-900 border-y-2 border-slate-900">
+          {features.map((f, i) => (
+            <li key={f.title}>
+              <Reveal delay={i * 90}>
+                <div className="group grid grid-cols-[auto_1fr_auto] items-start gap-5 py-7 transition-colors hover:bg-amber-100/60 sm:px-3">
+                  <span className="font-mono text-sm font-bold text-slate-500">0{i + 1}</span>
+                  <div>
+                    <h3 className="font-display text-2xl font-semibold leading-snug">{f.title}</h3>
+                    <p className="mt-2 max-w-lg text-sm leading-relaxed text-slate-600">{f.text}</p>
+                  </div>
+                  <f.icon className="h-7 w-7 text-slate-900 transition-transform duration-500 group-hover:-rotate-12 group-hover:scale-125" aria-hidden />
+                </div>
+              </Reveal>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

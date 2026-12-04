@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Manrope } from "next/font/google";
+import { Fraunces, Manrope } from "next/font/google";
 import "./globals.css";
 import { company } from "@/data/catalog";
 import Footer from "@/components/Footer";
@@ -7,6 +7,7 @@ import InquiryProvider from "@/components/InquiryProvider";
 import Navbar from "@/components/Navbar";
 
 const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope" });
+const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-fraunces", style: ["normal", "italic"] });
 
 export const metadata: Metadata = {
   title: `${company.name} | Wholesale Winter Accessories and Kids Wear, ${company.city}`,
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={manrope.variable}>
+    <html lang="en" className={`${manrope.variable} ${fraunces.variable}`}>
       <body className="bg-slate-50 font-sans text-slate-900 antialiased">
         <InquiryProvider>
           <Navbar />

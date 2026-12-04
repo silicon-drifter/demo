@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Factory, ListChecks, Menu, MessageCircle, X } from "lucide-react";
 import { company } from "@/data/catalog";
@@ -16,24 +16,37 @@ const links = [
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [progress, setProgress] = useState(0);
+  useEffect(() => {
+    const onScroll = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setScrolled(window.scrollY > 8);
+      setProgress(max > 0 ? Math.min(window.scrollY / max, 1) : 0);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   const { count, openDrawer } = useInquiry();
 
   return (
-    <header className="sticky top-0 z-40 border-b-2 border-slate-900 bg-white">
+    <header className={`sticky top-0 z-40 border-b-2 border-slate-900 bg-slate-50/90 backdrop-blur-md transition-shadow duration-300 ${scrolled ? "shadow-[0_10px_24px_-14px_rgba(22,19,15,0.5)]" : ""}`}>
+      <span aria-hidden className="absolute inset-x-0 -bottom-0.5 h-0.5 origin-left bg-amber-400" style={{ transform: `scaleX(${progress})` }} />
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
         <Link href="/" className="flex items-center gap-2.5">
           <span className="flex h-9 w-9 items-center justify-center rounded-md bg-slate-900 text-amber-300">
             <Factory className="h-5 w-5" aria-hidden />
           </span>
           <span className="leading-tight">
-            <span className="block text-[15px] font-black text-slate-900">{company.name}</span>
+            <span className="font-display block text-lg font-semibold leading-none text-slate-900">{company.name}</span>
             <span className="block text-xs font-bold text-emerald-700">B2B Wholesale Portal</span>
           </span>
         </Link>
 
         <nav className="hidden items-center gap-7 lg:flex" aria-label="Main">
           {links.map((l) => (
-            <Link key={l.href} href={l.href} className="text-sm font-bold text-slate-700 hover:text-slate-900 hover:underline">
+            <Link key={l.href} href={l.href} className="link-u py-1 text-sm font-bold text-slate-700 hover:text-slate-900">
               {l.label}
             </Link>
           ))}

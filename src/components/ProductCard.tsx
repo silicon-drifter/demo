@@ -7,7 +7,7 @@ import { enquiryLink } from "@/lib/whatsapp";
 import ProductVisual from "./ProductVisual";
 import { useInquiry } from "./InquiryProvider";
 
-export default function ProductCard({ product, onSpecs }: { product: Product; onSpecs: () => void }) {
+export default function ProductCard({ product, onSpecs, index = 0 }: { product: Product; onSpecs: () => void; index?: number }) {
   const { has, toggle } = useInquiry();
   const added = has(product.code);
   const StockIcon = product.stock === "In Stock" ? Check : Zap;
@@ -20,7 +20,7 @@ export default function ProductCard({ product, onSpecs }: { product: Product; on
   ];
 
   return (
-    <article className="flex flex-col overflow-hidden rounded-md border-2 border-slate-900 bg-white transition hover:-translate-y-0.5 hover:shadow-[6px_6px_0_#0f172a]">
+    <article className="fade-up group flex flex-col overflow-hidden rounded-md border-2 border-slate-900 bg-white transition duration-300 hover:-translate-y-1 hover:shadow-[7px_7px_0_#16130f]" style={{ animationDelay: `${index * 60}ms` }}>
       <Link
         href={`/product/${product.code}`}
         className="relative block border-b-2 border-slate-900"
@@ -34,7 +34,11 @@ export default function ProductCard({ product, onSpecs }: { product: Product; on
           <StockIcon className="h-3 w-3" aria-hidden />
           {product.stock}
         </span>
-        <ProductVisual product={product} variant="card" />
+        <div className="overflow-hidden">
+          <div className="transition-transform duration-500 ease-out group-hover:scale-110">
+            <ProductVisual product={product} variant="card" />
+          </div>
+        </div>
       </Link>
 
       <div className="flex flex-1 flex-col p-4">

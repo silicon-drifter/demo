@@ -59,7 +59,7 @@ export default async function ProductPage({ params }: Params) {
 
         <div className="mt-6 grid gap-8 lg:grid-cols-2">
           <div
-            className="flex items-center justify-center rounded-md border-2 border-slate-900 p-4 shadow-[6px_6px_0_#0f172a]"
+            className="flex items-center justify-center rounded-md border-2 border-slate-900 p-4 shadow-[6px_6px_0_#16130f]"
             style={{ backgroundColor: `${p.tint}22` }}
           >
             <ProductVisual product={p} variant="detail" />
@@ -73,7 +73,7 @@ export default async function ProductPage({ params }: Params) {
                 {p.stock}
               </span>
             </div>
-            <h1 className="mt-3 text-3xl font-black text-slate-900 sm:text-4xl">{p.name}</h1>
+            <h1 className="font-display mt-3 text-4xl font-semibold text-slate-900 sm:text-5xl">{p.name}</h1>
             <p className="mt-1 font-semibold text-slate-500">{categoryLabel(p.category)}</p>
             <p className="mt-4 max-w-xl leading-relaxed text-slate-700">{pitchFor(p)}</p>
 
@@ -121,7 +121,7 @@ export default async function ProductPage({ params }: Params) {
               <Link
                 key={r.code}
                 href={`/product/${r.code}`}
-                className="overflow-hidden rounded-md border-2 border-slate-900 bg-white transition hover:-translate-y-0.5 hover:shadow-[5px_5px_0_#0f172a]"
+                className="overflow-hidden rounded-md border-2 border-slate-900 bg-white transition hover:-translate-y-0.5 hover:shadow-[5px_5px_0_#16130f]"
               >
                 <div className="border-b-2 border-slate-900" style={{ backgroundColor: `${r.tint}22` }}>
                   <ProductVisual product={r} variant="mini" />
