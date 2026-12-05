@@ -67,7 +67,7 @@ export default function Catalog() {
         </div>
 
         {visible.length > 0 ? (
-          <div className="mt-8 grid grid-cols-1 gap-6 min-[480px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <div className="mt-8 grid min-w-0 grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
             {visible.map((p, i) => (
               <ProductCard key={p.code} index={i % 8} product={p} onSpecs={() => setSpecsFor(p)} />
             ))}

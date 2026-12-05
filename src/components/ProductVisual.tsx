@@ -8,7 +8,7 @@ import ProductIllustration from "./ProductIllustration";
 const SWAP: Record<string, string> = { webp: "png", png: "webp" };
 
 const VARIANTS = {
-  card: { img: "aspect-square w-full object-cover", fb: "aspect-square w-full p-8" },
+  card: { img: "aspect-[4/3] w-full object-cover sm:aspect-square", fb: "aspect-[4/3] w-full p-4 sm:aspect-square sm:p-8" },
   mini: { img: "aspect-square w-full object-cover", fb: "aspect-square w-full p-4" },
   detail: { img: "aspect-square w-full max-w-xl object-contain", fb: "w-full max-w-md" },
   modal: { img: "mx-auto aspect-square max-h-72 object-contain", fb: "mx-auto w-full max-w-[220px] py-6" },
